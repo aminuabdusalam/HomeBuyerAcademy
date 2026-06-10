@@ -1,0 +1,616 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="theme-color" content="#4F46E5">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <title>HomeBuyer Academy</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div id="app">
+    <!-- Top Bar -->
+    <header id="top-bar">
+      <button id="back-btn" class="icon-btn hidden" aria-label="Go back">&#8592;</button>
+      <h1 id="page-title">HomeBuyer Academy</h1>
+      <div id="xp-display" class="xp-badge">
+        <span id="xp-count">0</span> XP
+      </div>
+    </header>
+
+    <!-- Views -->
+    <main id="main-content">
+
+      <!-- Dashboard View -->
+      <section id="view-dashboard" class="view active">
+        <div class="dashboard-hero">
+          <div class="level-circle" id="level-circle">
+            <span class="level-icon" id="level-icon">&#127775;</span>
+          </div>
+          <h2 id="level-name">Dreamer</h2>
+          <div class="xp-bar-container">
+            <div class="xp-bar" id="xp-bar"></div>
+          </div>
+          <p class="xp-label" id="xp-label">0 / 50 XP to next level</p>
+        </div>
+
+        <div class="stats-grid">
+          <div class="stat-card">
+            <span class="stat-number" id="stat-chapters">0/10</span>
+            <span class="stat-label">Chapters</span>
+          </div>
+          <div class="stat-card">
+            <span class="stat-number" id="stat-quizzes">0</span>
+            <span class="stat-label">Quizzes Passed</span>
+          </div>
+          <div class="stat-card">
+            <span class="stat-number" id="stat-badges">0</span>
+            <span class="stat-label">Badges</span>
+          </div>
+        </div>
+
+        <div class="section-header">
+          <h3>Continue Learning</h3>
+        </div>
+        <div id="next-chapter-card" class="next-chapter-card"></div>
+
+        <div class="section-header">
+          <h3>Recent Badges</h3>
+        </div>
+        <div id="recent-badges" class="badge-row">
+          <p class="empty-state">Complete chapters to earn badges!</p>
+        </div>
+      </section>
+
+      <!-- Chapters List View -->
+      <section id="view-chapters" class="view">
+        <div class="chapter-list" id="chapter-list"></div>
+      </section>
+
+      <!-- Chapter Content View -->
+      <section id="view-content" class="view">
+        <div class="chapter-content" id="chapter-content"></div>
+        <div class="content-actions">
+          <button class="btn btn-primary btn-lg" id="btn-take-quiz">Take the Quiz &#8594;</button>
+          <button class="btn btn-outline" id="btn-view-checklist">&#128203; View Checklist</button>
+        </div>
+      </section>
+
+      <!-- Quiz View -->
+      <section id="view-quiz" class="view">
+        <div class="quiz-header">
+          <h2 id="quiz-title">Quiz</h2>
+          <div class="quiz-progress">
+            <span id="quiz-question-num">1</span> / <span id="quiz-total">4</span>
+          </div>
+        </div>
+        <div class="quiz-progress-bar-container">
+          <div class="quiz-progress-bar" id="quiz-progress-bar"></div>
+        </div>
+        <div id="quiz-question-area">
+          <p class="quiz-question" id="quiz-question-text"></p>
+          <div class="quiz-options" id="quiz-options"></div>
+        </div>
+        <div id="quiz-feedback" class="quiz-feedback hidden"></div>
+        <button class="btn btn-primary btn-lg" id="btn-quiz-next">Next Question &#8594;</button>
+      </section>
+
+      <!-- Quiz Results View -->
+      <section id="view-quiz-results" class="view">
+        <div class="results-container">
+          <div class="results-icon" id="results-icon">&#127881;</div>
+          <h2 id="results-title">Great Job!</h2>
+          <p class="results-score" id="results-score">3 / 4 Correct</p>
+          <p class="results-xp" id="results-xp">+25 XP earned!</p>
+          <div class="results-badges" id="results-badges"></div>
+          <div class="results-actions">
+            <button class="btn btn-primary btn-lg" id="btn-results-continue">Continue &#8594;</button>
+            <button class="btn btn-outline" id="btn-results-retry">Retry Quiz</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Checklist View -->
+      <section id="view-checklist" class="view">
+        <h2 id="checklist-title">Checklist</h2>
+        <p class="checklist-subtitle">Track your real-world progress</p>
+        <div class="checklist-progress-row">
+          <div class="checklist-progress-bar-container">
+            <div class="checklist-progress-bar" id="checklist-bar"></div>
+          </div>
+          <span id="checklist-count">0/6</span>
+        </div>
+        <div class="checklist-items" id="checklist-items"></div>
+        <button class="btn btn-outline btn-lg" id="btn-checklist-done">&#8592; Back to Chapter</button>
+      </section>
+
+      <!-- Badges View -->
+      <section id="view-badges" class="view">
+        <h2>&#127941; Your Badges</h2>
+        <div class="badges-grid" id="badges-grid"></div>
+      </section>
+    </main>
+
+    <!-- Bottom Navigation -->
+    <nav id="bottom-nav">
+      <button class="nav-btn active" data-view="dashboard">
+        <span class="nav-icon">&#127968;</span>
+        <span class="nav-label">Home</span>
+      </button>
+      <button class="nav-btn" data-view="chapters">
+        <span class="nav-icon">&#128218;</span>
+        <span class="nav-label">Chapters</span>
+      </button>
+      <button class="nav-btn" data-view="badges">
+        <span class="nav-icon">&#127941;</span>
+        <span class="nav-label">Badges</span>
+      </button>
+    </nav>
+  </div>
+
+  <script src="data.js"></script>
+  <script>
+  // ===== HomeBuyer Academy - App Logic (Inlined) =====
+  (function() {
+    'use strict';
+
+    var STORAGE_KEY = 'hba_state';
+    var state, currentChapter, currentQuiz, quizIndex, quizScore, quizAnswers, viewHistory;
+
+    // --- State ---
+    function getDefaultState() {
+      return {
+        xp: 0,
+        chaptersRead: [],
+        chaptersCompleted: [],
+        quizScores: {},
+        checklists: {},
+        badges: [],
+        perfectQuizzes: 0,
+        perfectStreak: 0,
+        chapterQuizPerfect: [],
+        fullChecklists: 0
+      };
+    }
+
+    function loadState() {
+      try {
+        var s = localStorage.getItem(STORAGE_KEY);
+        state = s ? JSON.parse(s) : getDefaultState();
+      } catch(e) { state = getDefaultState(); }
+      // Ensure all fields
+      var def = getDefaultState();
+      for (var k in def) {
+        if (state[k] === undefined) state[k] = def[k];
+      }
+    }
+
+    function saveState() {
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch(e) {}
+    }
+
+    function addXP(amount) {
+      state.xp += amount;
+      saveState();
+      updateXPDisplay();
+    }
+
+    // --- Level System ---
+    function getCurrentLevel() {
+      var level = LEVELS[0];
+      for (var i = 0; i < LEVELS.length; i++) {
+        if (state.xp >= LEVELS[i].minXP) level = LEVELS[i];
+      }
+      return level;
+    }
+
+    function getNextLevel() {
+      for (var i = 0; i < LEVELS.length; i++) {
+        if (state.xp < LEVELS[i].minXP) return LEVELS[i];
+      }
+      return null;
+    }
+
+    function updateXPDisplay() {
+      document.getElementById('xp-count').textContent = state.xp;
+      var level = getCurrentLevel();
+      var next = getNextLevel();
+
+      document.getElementById('level-name').textContent = level.name;
+      document.getElementById('level-icon').textContent = level.icon;
+
+      if (next) {
+        var progress = ((state.xp - level.minXP) / (next.minXP - level.minXP)) * 100;
+        document.getElementById('xp-bar').style.width = progress + '%';
+        document.getElementById('xp-label').textContent = state.xp + ' / ' + next.minXP + ' XP to next level';
+      } else {
+        document.getElementById('xp-bar').style.width = '100%';
+        document.getElementById('xp-label').textContent = 'Max level reached! ' + state.xp + ' XP';
+      }
+    }
+
+    // --- Badge System ---
+    function checkBadges() {
+      var newBadges = [];
+      BADGES.forEach(function(badge) {
+        if (!state.badges.includes(badge.id) && badge.condition(state)) {
+          state.badges.push(badge.id);
+          newBadges.push(badge);
+        }
+      });
+      if (newBadges.length > 0) saveState();
+      return newBadges;
+    }
+
+    // --- Navigation ---
+    function showView(viewId) {
+      document.querySelectorAll('.view').forEach(function(v) { v.classList.remove('active'); });
+      var view = document.getElementById('view-' + viewId);
+      if (view) view.classList.add('active');
+
+      document.querySelectorAll('.nav-btn').forEach(function(b) {
+        b.classList.toggle('active', b.dataset.view === viewId);
+      });
+
+      var backBtn = document.getElementById('back-btn');
+      var title = document.getElementById('page-title');
+
+      if (viewId === 'dashboard') {
+        backBtn.classList.add('hidden');
+        title.textContent = 'HomeBuyer Academy';
+        renderDashboard();
+      } else if (viewId === 'chapters') {
+        backBtn.classList.remove('hidden');
+        title.textContent = 'Chapters';
+        renderChapterList();
+      } else if (viewId === 'badges') {
+        backBtn.classList.remove('hidden');
+        title.textContent = 'Badges';
+        renderBadgesView();
+      } else if (viewId === 'content') {
+        backBtn.classList.remove('hidden');
+      } else if (viewId === 'quiz') {
+        backBtn.classList.remove('hidden');
+      } else if (viewId === 'quiz-results') {
+        backBtn.classList.add('hidden');
+      } else if (viewId === 'checklist') {
+        backBtn.classList.remove('hidden');
+      }
+
+      updateXPDisplay();
+      window.scrollTo(0, 0);
+    }
+
+    // --- Dashboard ---
+    function renderDashboard() {
+      var total = CHAPTERS.length;
+      var completed = state.chaptersCompleted.length;
+      var quizzesPassed = Object.keys(state.quizScores).length;
+
+      document.getElementById('stat-chapters').textContent = completed + '/' + total;
+      document.getElementById('stat-quizzes').textContent = quizzesPassed;
+      document.getElementById('stat-badges').textContent = state.badges.length;
+
+      // Next chapter card
+      var nextCard = document.getElementById('next-chapter-card');
+      var nextChapter = CHAPTERS.find(function(c) { return !state.chaptersCompleted.includes(c.id); });
+      if (nextChapter) {
+        var isRead = state.chaptersRead.includes(nextChapter.id);
+        nextCard.innerHTML = '<div class="next-ch-info">' +
+          '<span class="next-ch-icon">' + nextChapter.icon + '</span>' +
+          '<div><strong>Chapter ' + nextChapter.id + ': ' + nextChapter.title + '</strong>' +
+          '<p>' + (isRead ? 'Ready for quiz!' : nextChapter.description) + '</p></div>' +
+          '</div><span class="next-ch-arrow">\u2192</span>';
+        nextCard.onclick = function() { openChapter(nextChapter.id); };
+      } else {
+        nextCard.innerHTML = '<div class="next-ch-info"><span class="next-ch-icon">\uD83C\uDF89</span>' +
+          '<div><strong>All Complete!</strong><p>You\'ve mastered all chapters!</p></div></div>';
+        nextCard.onclick = null;
+      }
+
+      // Recent badges
+      var badgeRow = document.getElementById('recent-badges');
+      if (state.badges.length > 0) {
+        var recentIds = state.badges.slice(-3).reverse();
+        badgeRow.innerHTML = '';
+        recentIds.forEach(function(bid) {
+          var badge = BADGES.find(function(b) { return b.id === bid; });
+          if (badge) {
+            badgeRow.innerHTML += '<div class="badge-item earned"><span class="badge-icon">' + badge.icon +
+              '</span><span class="badge-name">' + badge.name + '</span></div>';
+          }
+        });
+      } else {
+        badgeRow.innerHTML = '<p class="empty-state">Complete chapters to earn badges!</p>';
+      }
+    }
+
+    // --- Chapter List ---
+    function renderChapterList() {
+      var list = document.getElementById('chapter-list');
+      list.innerHTML = '';
+      CHAPTERS.forEach(function(ch) {
+        var isCompleted = state.chaptersCompleted.includes(ch.id);
+        var isRead = state.chaptersRead.includes(ch.id);
+        var score = state.quizScores[ch.id];
+        var statusClass = isCompleted ? 'completed' : (isRead ? 'in-progress' : '');
+        var statusIcon = isCompleted ? '\u2705' : (isRead ? '\uD83D\uDCD6' : ch.icon);
+
+        var card = document.createElement('div');
+        card.className = 'chapter-card ' + statusClass;
+        card.innerHTML = '<div class="ch-icon">' + statusIcon + '</div>' +
+          '<div class="ch-info"><h3>Chapter ' + ch.id + ': ' + ch.title + '</h3>' +
+          '<p>' + ch.description + '</p>' +
+          (score !== undefined ? '<span class="ch-score">Quiz: ' + score + '%</span>' : '') +
+          '</div><span class="ch-arrow">\u2192</span>';
+        card.addEventListener('click', function() { openChapter(ch.id); });
+        list.appendChild(card);
+      });
+    }
+
+    // --- Chapter Content ---
+    function openChapter(id) {
+      currentChapter = CHAPTERS.find(function(c) { return c.id === id; });
+      if (!currentChapter) return;
+
+      document.getElementById('page-title').textContent = 'Ch. ' + id;
+      document.getElementById('chapter-content').innerHTML = currentChapter.content;
+
+      if (!state.chaptersRead.includes(id)) {
+        state.chaptersRead.push(id);
+        addXP(XP_VALUES.chapterRead);
+      }
+
+      var quizBtn = document.getElementById('btn-take-quiz');
+      if (currentChapter.quiz && currentChapter.quiz.length > 0) {
+        quizBtn.style.display = 'block';
+        quizBtn.textContent = state.chaptersCompleted.includes(id) ? 'Retake Quiz \u2192' : 'Take the Quiz \u2192';
+      } else {
+        quizBtn.style.display = 'none';
+      }
+
+      var checklistBtn = document.getElementById('btn-view-checklist');
+      checklistBtn.style.display = (currentChapter.checklist && currentChapter.checklist.length > 0) ? 'block' : 'none';
+
+      showView('content');
+    }
+
+    // --- Quiz Engine ---
+    function startQuiz() {
+      if (!currentChapter || !currentChapter.quiz) return;
+      currentQuiz = currentChapter.quiz;
+      quizIndex = 0;
+      quizScore = 0;
+      quizAnswers = [];
+      document.getElementById('quiz-title').textContent = currentChapter.title + ' Quiz';
+      document.getElementById('quiz-total').textContent = currentQuiz.length;
+      showView('quiz');
+      renderQuestion();
+    }
+
+    function renderQuestion() {
+      if (quizIndex >= currentQuiz.length) { showQuizResults(); return; }
+      var q = currentQuiz[quizIndex];
+      document.getElementById('quiz-question-num').textContent = quizIndex + 1;
+      document.getElementById('quiz-question-text').textContent = q.question;
+      document.getElementById('quiz-progress-bar').style.width = ((quizIndex / currentQuiz.length) * 100) + '%';
+      document.getElementById('quiz-feedback').classList.add('hidden');
+      document.getElementById('btn-quiz-next').classList.add('hidden');
+
+      var opts = document.getElementById('quiz-options');
+      opts.innerHTML = '';
+      q.options.forEach(function(opt, i) {
+        var btn = document.createElement('button');
+        btn.className = 'quiz-option-btn';
+        btn.textContent = opt;
+        btn.addEventListener('click', function() { selectAnswer(i); });
+        opts.appendChild(btn);
+      });
+    }
+
+    function selectAnswer(idx) {
+      var q = currentQuiz[quizIndex];
+      var isCorrect = idx === q.correct;
+      if (isCorrect) {
+        quizScore++;
+        addXP(XP_VALUES.quizCorrect);
+      }
+      quizAnswers.push(idx);
+
+      var btns = document.querySelectorAll('.quiz-option-btn');
+      btns.forEach(function(btn, i) {
+        btn.disabled = true;
+        if (i === q.correct) btn.classList.add('correct');
+        if (i === idx && !isCorrect) btn.classList.add('incorrect');
+      });
+
+      var fb = document.getElementById('quiz-feedback');
+      fb.classList.remove('hidden');
+      fb.className = 'quiz-feedback ' + (isCorrect ? 'correct' : 'incorrect');
+      fb.innerHTML = '<strong>' + (isCorrect ? '\u2705 Correct!' : '\u274C Incorrect') + '</strong><p>' + q.explanation + '</p>';
+
+      document.getElementById('btn-quiz-next').classList.remove('hidden');
+      document.getElementById('btn-quiz-next').textContent = quizIndex < currentQuiz.length - 1 ? 'Next Question \u2192' : 'See Results \u2192';
+    }
+
+    function nextQuestion() {
+      quizIndex++;
+      if (quizIndex >= currentQuiz.length) {
+        showQuizResults();
+      } else {
+        renderQuestion();
+      }
+    }
+
+    function showQuizResults() {
+      var total = currentQuiz.length;
+      var pct = Math.round((quizScore / total) * 100);
+      var passed = pct >= 70;
+      var isPerfect = pct === 100;
+
+      // Update state
+      if (passed && !state.chaptersCompleted.includes(currentChapter.id)) {
+        state.chaptersCompleted.push(currentChapter.id);
+        addXP(XP_VALUES.quizBonus);
+      }
+      state.quizScores[currentChapter.id] = pct;
+
+      if (isPerfect) {
+        state.perfectQuizzes = (state.perfectQuizzes || 0) + 1;
+        state.perfectStreak = (state.perfectStreak || 0) + 1;
+        if (!state.chapterQuizPerfect.includes(currentChapter.id)) {
+          state.chapterQuizPerfect.push(currentChapter.id);
+        }
+      } else {
+        state.perfectStreak = 0;
+      }
+      saveState();
+
+      // Check badges
+      var newBadges = checkBadges();
+
+      // UI
+      document.getElementById('results-icon').textContent = passed ? '\uD83C\uDF89' : '\uD83D\uDCDA';
+      document.getElementById('results-title').textContent = passed ? (isPerfect ? 'Perfect Score!' : 'Great Job!') : 'Keep Learning!';
+      document.getElementById('results-score').textContent = quizScore + ' / ' + total + ' Correct (' + pct + '%)';
+
+      var xpEarned = quizScore * XP_VALUES.quizCorrect + (passed ? XP_VALUES.quizBonus : 0);
+      document.getElementById('results-xp').textContent = '+' + xpEarned + ' XP earned!';
+
+      var badgesDiv = document.getElementById('results-badges');
+      if (newBadges.length > 0) {
+        badgesDiv.innerHTML = '<h3>New Badges!</h3>';
+        newBadges.forEach(function(b) {
+          badgesDiv.innerHTML += '<div class="badge-item earned"><span class="badge-icon">' + b.icon +
+            '</span><span class="badge-name">' + b.name + '</span></div>';
+        });
+      } else {
+        badgesDiv.innerHTML = '';
+      }
+
+      document.getElementById('btn-results-retry').style.display = passed ? 'none' : 'inline-block';
+      showView('quiz-results');
+    }
+
+    // --- Checklist ---
+    function openChecklist() {
+      if (!currentChapter || !currentChapter.checklist) return;
+      var chId = currentChapter.id;
+      if (!state.checklists[chId]) state.checklists[chId] = [];
+
+      document.getElementById('checklist-title').textContent = currentChapter.title + ' Checklist';
+      renderChecklist();
+      showView('checklist');
+    }
+
+    function renderChecklist() {
+      var chId = currentChapter.id;
+      var items = currentChapter.checklist;
+      var checked = state.checklists[chId] || [];
+      var container = document.getElementById('checklist-items');
+      container.innerHTML = '';
+
+      items.forEach(function(item, i) {
+        var isChecked = checked.includes(i);
+        var div = document.createElement('div');
+        div.className = 'checklist-item' + (isChecked ? ' checked' : '');
+        div.innerHTML = '<label><input type="checkbox" ' + (isChecked ? 'checked' : '') + '><span>' + item + '</span></label>';
+        div.querySelector('input').addEventListener('change', function(e) {
+          toggleChecklistItem(i, e.target.checked);
+        });
+        container.appendChild(div);
+      });
+
+      document.getElementById('checklist-count').textContent = checked.length + '/' + items.length;
+      document.getElementById('checklist-bar').style.width = ((checked.length / items.length) * 100) + '%';
+    }
+
+    function toggleChecklistItem(index, isChecked) {
+      var chId = currentChapter.id;
+      if (!state.checklists[chId]) state.checklists[chId] = [];
+
+      if (isChecked && !state.checklists[chId].includes(index)) {
+        state.checklists[chId].push(index);
+        addXP(XP_VALUES.checklistItem);
+      } else if (!isChecked) {
+        state.checklists[chId] = state.checklists[chId].filter(function(i) { return i !== index; });
+      }
+
+      // Check for full checklist
+      if (state.checklists[chId].length === currentChapter.checklist.length) {
+        state.fullChecklists = (state.fullChecklists || 0) + 1;
+      }
+
+      saveState();
+      checkBadges();
+      renderChecklist();
+    }
+
+    // --- Badges View ---
+    function renderBadgesView() {
+      var grid = document.getElementById('badges-grid');
+      grid.innerHTML = '';
+      BADGES.forEach(function(badge) {
+        var earned = state.badges.includes(badge.id);
+        var div = document.createElement('div');
+        div.className = 'badge-card' + (earned ? ' earned' : ' locked');
+        div.innerHTML = '<span class="badge-icon-lg">' + (earned ? badge.icon : '\uD83D\uDD12') + '</span>' +
+          '<h4>' + badge.name + '</h4>' +
+          '<p>' + badge.description + '</p>';
+        grid.appendChild(div);
+      });
+    }
+
+    // --- Init ---
+    function init() {
+      loadState();
+      viewHistory = ['dashboard'];
+
+      // Bottom nav
+      document.querySelectorAll('.nav-btn').forEach(function(btn) {
+        btn.addEventListener('click', function() {
+          showView(btn.dataset.view);
+        });
+      });
+
+      // Back button
+      document.getElementById('back-btn').addEventListener('click', function() {
+        showView('dashboard');
+      });
+
+      // Chapter actions
+      document.getElementById('btn-take-quiz').addEventListener('click', function() { startQuiz(); });
+      document.getElementById('btn-view-checklist').addEventListener('click', function() { openChecklist(); });
+
+      // Quiz
+      document.getElementById('btn-quiz-next').addEventListener('click', function() { nextQuestion(); });
+
+      // Results
+      document.getElementById('btn-results-continue').addEventListener('click', function() { showView('dashboard'); });
+      document.getElementById('btn-results-retry').addEventListener('click', function() { startQuiz(); });
+
+      // Checklist back
+      document.getElementById('btn-checklist-done').addEventListener('click', function() {
+        if (currentChapter) openChapter(currentChapter.id);
+        else showView('dashboard');
+      });
+
+      // Initial render
+      showView('dashboard');
+    }
+
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', init);
+    } else {
+      init();
+    }
+  })();
+  </script>
+</body>
+</html>
