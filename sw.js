@@ -1,10 +1,10 @@
-const CACHE_NAME = 'hba-v2';
+const CACHE_NAME = 'hba-v3';
 const ASSETS = [
-  '/',
-  '/index.html',
-  '/styles.css',
-  '/data.js',
-  '/manifest.json'
+  './',
+  './index.html',
+  './styles.css',
+  './data.js',
+  './manifest.json'
 ];
 
 self.addEventListener('install', (event) => {
@@ -28,7 +28,7 @@ self.addEventListener('fetch', (event) => {
     caches.match(event.request).then(response => {
       return response || fetch(event.request).catch(() => {
         if (event.request.destination === 'document') {
-          return caches.match('/index.html');
+          return caches.match('./index.html');
         }
       });
     })
