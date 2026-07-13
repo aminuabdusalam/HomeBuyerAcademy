@@ -1,4 +1,4 @@
-const CACHE_NAME = 'hba-v3';
+const CACHE_NAME = 'hba-v4';
 const ASSETS = [
   './',
   './index.html',
